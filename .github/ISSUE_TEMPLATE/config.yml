@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help with YNAB itself
+    url: https://support.ynab.com
+    about: This project is unofficial. For your account, plans or the YNAB apps, contact YNAB.

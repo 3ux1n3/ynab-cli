@@ -2,17 +2,33 @@
 
 Read and edit your [YNAB](https://www.ynab.com) plans from the terminal. Edits are previews until you say otherwise.
 
-> **Unofficial.** This project is not affiliated, associated, or in any way officially connected with YNAB or any of its subsidiaries or affiliates. YNAB and You Need A Budget are registered trademarks of YNAB.
+[![CI](https://github.com/3ux1n3/ynab-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/3ux1n3/ynab-cli/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+```console
+$ ynab-cli report spending --by group
+Spending from 2026-12-01 to 2026-12-21
+
+group   Spent  Transactions
+Wants  $65.00             2
+Needs  $10.00             2
+---------------------------
+Total  $75.00             4
+```
+
+This is an unofficial hobby project, not made or supported by YNAB. For AI assistants, YNAB offers its own [MCP server](https://support.ynab.com/en_us/mcp-S1wvNaXAMe).
 
 ## Install
 
-With [Go](https://go.dev/dl/) installed:
+With [Go](https://go.dev/dl/) 1.26 or newer:
 
 ```sh
 go install github.com/3ux1n3/ynab-cli@latest
 ```
 
-This puts `ynab-cli` in `$(go env GOPATH)/bin`, which needs to be on your `PATH`.
+This puts `ynab-cli` in `$(go env GOPATH)/bin`, which needs to be on your `PATH`. Run the same command again to update.
+
+It was built and tested on macOS. The automated tests also pass on Linux and Windows, but signing in has not been tried there. On Linux, the keychain needs a Secret Service provider such as GNOME Keyring. Without one, set `YNAB_CLI_TOKEN`.
 
 ## Sign in
 
@@ -25,7 +41,7 @@ ynab-cli plans
 ynab-cli plans use "My Plan"
 ```
 
-The token is saved in your system keychain. It can edit every plan you own, so treat it like a password.
+The token is saved in your system keychain. It can edit every plan you own, so treat it like a password. `ynab-cli auth logout` removes it from this computer, and revoking it in YNAB cancels it everywhere.
 
 ## Read
 
@@ -67,7 +83,7 @@ This refuses every edit until you turn it off. For one shell or project, set `YN
 
 ## Scripts and AI tools
 
-Add `--json` to any reading, reporting or editing command. Amounts are exact decimal strings in the plan's currency, which is included in the output. Negative amounts leave the account. In the spending report, positive amounts are money spent.
+Add `--json` to any reading, reporting or editing command. Amounts are exact decimal strings in the plan's currency, which is included in the output. Negative amounts leave the account. In the spending report, positive amounts are money spent. Errors go to standard error as plain text, with exit code 1.
 
 Anything you let an AI tool read is sent to that tool's provider.
 
@@ -87,6 +103,14 @@ Anything you let an AI tool read is sent to that tool's provider.
 
 The CLI talks only to `api.ynab.com`. It has no analytics and keeps no copy of your YNAB data. Its settings file holds your default plan's name and id, and whether read-only mode is on.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)
+
+---
+
+We are not affiliated, associated, or in any way officially connected with YNAB or any of its subsidiaries or affiliates. The official YNAB website can be found at https://www.ynab.com. The names YNAB and You Need A Budget, as well as related names, tradenames, marks, trademarks, emblems, and images are registered trademarks of YNAB.
