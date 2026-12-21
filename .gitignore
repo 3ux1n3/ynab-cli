@@ -1,0 +1,4 @@
+/ynab-cli
+/dist/
+.env*
+.DS_Store
